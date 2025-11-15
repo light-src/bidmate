@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>데이터 업로드</h2>
+  <form method="post" enctype="multipart/form-data">
+    <label for="file">XLSX 파일 선택</label>
+    <input type="file" id="file" name="file" accept=".xlsx" required>
+    <button type="submit" style="margin-top:0.5rem;">업로드</button>
+  </form>
+</section>
+
+{% if summary %}
+<section class="card">
+  <h3>처리 결과</h3>
+  <ul>
+    {% for key, value in summary.items() %}
+      <li>{{ key }}: {{ value }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if metrics %}
+<section class="card">
+  <h3>모델 지표</h3>
+  <p>표본 수: {{ metrics.samples }}</p>
+  <p>MAE: {{ metrics.mae }}</p>
+  <p>RMSE: {{ metrics.rmse }}</p>
+</section>
+{% endif %}
+
+{% if error %}
+<section class="card">
+  <h3>오류</h3>
+  <p>{{ error }}</p>
+</section>
+{% endif %}
+{% endblock %}

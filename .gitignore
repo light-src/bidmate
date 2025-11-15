@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+instance/
+artifacts/model*.joblib
+artifacts/model-metrics.json
+uploads/
+.env

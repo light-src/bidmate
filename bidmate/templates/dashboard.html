@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>필터</h2>
+  <form id="filter-form" class="filter-grid">
+    <div class="filter-item">
+      <label>지역</label>
+      <div class="multi-group">
+        {% for region in filter_options.regions %}
+          <label class="checkbox">
+            <input type="checkbox" name="regions" value="{{ region }}">
+            <span>{{ region }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="filter-item">
+      <label>발주기관</label>
+      <div class="multi-group">
+        {% for org in filter_options.orgs %}
+          <label class="checkbox">
+            <input type="checkbox" name="orgs" value="{{ org }}">
+            <span>{{ org }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="filter-item">
+      <label>업종</label>
+      <div class="multi-group">
+        {% for category in filter_options.categories %}
+          <label class="checkbox">
+            <input type="checkbox" name="categories" value="{{ category }}">
+            <span>{{ category }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="filter-item">
+      <label>금액 범위 (예정가격)</label>
+      <div class="range-inputs">
+        <input type="number" name="price_min" id="price_min" placeholder="최소">
+        <span class="range-sep">~</span>
+        <input type="number" name="price_max" id="price_max" placeholder="최대">
+      </div>
+    </div>
+    <div class="filter-item">
+      <label>기간 (입력일 기준)</label>
+      <div class="range-inputs">
+        <input type="date" id="date_from" name="date_from" value="{{ default_filters.date_from }}">
+        <span class="range-sep">~</span>
+        <input type="date" id="date_to" name="date_to" value="{{ default_filters.date_to }}">
+      </div>
+    </div>
+    <div class="filter-item actions">
+      <button type="submit">적용</button>
+      <button type="button" class="secondary" id="reset-filters">초기화</button>
+    </div>
+  </form>
+</section>
+
+<section class="metrics" id="prediction-summary">
+  <div class="card">
+    <h3>예상 낙찰 사정률</h3>
+    <p class="highlight" id="pred-value">-</p>
+    <small id="pred-std"></small>
+  </div>
+  <div class="card">
+    <h3>표본 수</h3>
+    <p id="stat-count">-</p>
+  </div>
+  <div class="card">
+    <h3>사정률 범위</h3>
+    <p id="stat-range">-</p>
+  </div>
+  <div class="card">
+    <h3>평균 참여 업체 수</h3>
+    <p id="stat-participants">-</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>사정률 분포</h2>
+  <canvas id="ratio-chart" height="120"></canvas>
+</section>
+
+<section class="card">
+  <h2>공고 목록</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>공고명</th>
+          <th>발주기관</th>
+          <th>지역</th>
+          <th>예정가격</th>
+          <th>낙찰사정율</th>
+          <th>입력일</th>
+        </tr>
+      </thead>
+      <tbody id="notice-rows">
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
